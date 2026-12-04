@@ -4,736 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brownie – Lagotto Romagnolo</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --brown-900: #1A0D08;
-      --brown-800: #2D1810;
-      --brown-700: #4A2818;
-      --brown-600: #6B3A22;
-      --brown-500: #8B5230;
-      --brown-400: #B87040;
-      --brown-300: #D4965E;
-      --brown-200: #E8C09A;
-      --brown-100: #F4DFC8;
-      --brown-50:  #FBF4EC;
-      --white: #FFFFFF;
-      --gray-100: #F5F5F5;
-      --gray-200: #E8E8E8;
-      --gray-500: #888;
-      --black: #0A0A0A;
-      --accent: #C4713D;
-      --radius-sm: 8px;
-      --radius-md: 16px;
-      --radius-lg: 24px;
-      --radius-xl: 40px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--white);
-      color: var(--black);
-      overflow-x: hidden;
-    }
-
-    /* ─── NAV ─── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1.25rem 3rem;
-      transition: all 0.3s ease;
-    }
-    nav.scrolled {
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--gray-200);
-      padding: 0.9rem 3rem;
-    }
-    .nav-logo {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.4rem;
-      color: var(--white);
-      transition: color 0.3s;
-      text-decoration: none;
-    }
-    nav.scrolled .nav-logo { color: var(--brown-800); }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
-    .nav-links a {
-      font-size: 0.8rem; font-weight: 600;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: rgba(255,255,255,0.8);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    nav.scrolled .nav-links a { color: var(--brown-600); }
-    .nav-links a:hover { color: var(--white); }
-    nav.scrolled .nav-links a:hover { color: var(--accent); }
-
-    .lang-switch {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      background: rgba(255,255,255,0.15);
-      border: 1px solid rgba(255,255,255,0.3);
-      color: rgba(255,255,255,0.9);
-      font-size: 0.75rem; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 0.4rem 0.9rem; border-radius: 50px;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-    .lang-switch:hover { background: rgba(255,255,255,0.25); color: var(--white); }
-    nav.scrolled .lang-switch {
-      background: var(--brown-50);
-      border-color: var(--brown-200);
-      color: var(--brown-700);
-    }
-    nav.scrolled .lang-switch:hover { background: var(--brown-100); }
-
-    /* ─── HAMBURGER ─── */
-    .nav-toggle {
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      width: 44px; height: 44px;
-      background: none; border: none;
-      cursor: pointer; padding: 12px 8px;
-      z-index: 1001;
-    }
-    .nav-toggle span {
-      display: block;
-      width: 28px; height: 2px;
-      background: var(--white);
-      border-radius: 2px;
-      transition: all 0.3s ease;
-      transform-origin: center;
-    }
-    nav.scrolled .nav-toggle span { background: var(--brown-800); }
-    nav.menu-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    nav.menu-open .nav-toggle span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-    nav.menu-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* ─── HERO ─── */
-    #hero {
-      position: relative;
-      height: 100vh; min-height: 700px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      overflow: hidden;
-    }
-    .hero-left {
-      position: relative;
-      background: var(--brown-900);
-      display: flex; flex-direction: column;
-      justify-content: flex-end;
-      padding: 6rem 4rem 5rem;
-      z-index: 1;
-    }
-    .hero-left::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, var(--brown-900) 40%, transparent 100%);
-      z-index: -1;
-    }
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(196,113,61,0.18);
-      border: 1px solid rgba(196,113,61,0.35);
-      color: var(--brown-300);
-      font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.18em; text-transform: uppercase;
-      padding: 0.45rem 1rem; border-radius: 50px;
-      margin-bottom: 2rem;
-      width: fit-content;
-    }
-    .hero-tag::before { content: '🐾'; font-size: 0.85rem; }
-    .hero-name {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(5rem, 10vw, 9rem);
-      color: var(--white);
-      line-height: 0.9;
-      letter-spacing: -0.02em;
-      margin-bottom: 2rem;
-    }
-    .hero-name span {
-      display: block;
-      color: var(--brown-300);
-      font-style: italic;
-    }
-    .hero-desc {
-      font-size: 1rem; font-weight: 300;
-      color: rgba(255,255,255,0.55);
-      line-height: 1.8;
-      max-width: 360px;
-      margin-bottom: 2.5rem;
-    }
-    .hero-cta {
-      display: inline-flex; align-items: center; gap: 0.75rem;
-      background: var(--accent);
-      color: var(--white);
-      font-size: 0.82rem; font-weight: 700;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 0.9rem 2rem; border-radius: 50px;
-      text-decoration: none;
-      width: fit-content;
-      transition: background 0.2s, transform 0.2s;
-    }
-    .hero-cta:hover { background: var(--brown-400); transform: translateY(-2px); }
-    .hero-cta-arrow { font-size: 1.1rem; transition: transform 0.2s; }
-    .hero-cta:hover .hero-cta-arrow { transform: translateX(4px); }
-
-    .hero-right {
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-right img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-    .hero-right::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(to right, var(--brown-900) 0%, transparent 30%);
-    }
-
-    .hero-scroll-hint {
-      position: absolute; bottom: 2.5rem; left: 4rem;
-      display: flex; align-items: center; gap: 1rem;
-      color: rgba(255,255,255,0.35);
-      font-size: 0.7rem; font-weight: 600;
-      letter-spacing: 0.15em; text-transform: uppercase;
-      z-index: 2;
-    }
-    .hero-scroll-hint::before {
-      content: '';
-      display: block; width: 40px; height: 1px;
-      background: rgba(255,255,255,0.25);
-    }
-
-    /* ─── STATS BAR ─── */
-    .stats-bar {
-      background: var(--brown-800);
-      display: grid; grid-template-columns: repeat(4, 1fr);
-    }
-    .stat-item {
-      padding: 2rem;
-      border-right: 1px solid rgba(255,255,255,0.06);
-      display: flex; flex-direction: column; gap: 0.3rem;
-    }
-    .stat-item:last-child { border-right: none; }
-    .stat-value {
-      font-family: 'DM Serif Display', serif;
-      font-size: 2rem; color: var(--brown-200);
-    }
-    .stat-label {
-      font-size: 0.72rem; font-weight: 600;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: rgba(255,255,255,0.35);
-    }
-
-    /* ─── SECTION STRUCTURE ─── */
-    .section-header {
-      display: flex; align-items: flex-start;
-      gap: 3rem; margin-bottom: 4rem;
-    }
-    .section-number {
-      font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--accent);
-      margin-top: 0.6rem;
-      white-space: nowrap;
-    }
-    .section-heading {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.2rem, 4vw, 3.5rem);
-      color: var(--brown-800);
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-    }
-    .section-heading em { font-style: italic; color: var(--accent); }
-    .section-sub {
-      font-size: 1rem; font-weight: 300;
-      color: var(--gray-500);
-      line-height: 1.8;
-      max-width: 480px;
-      margin-top: 1rem;
-    }
-
-    /* ─── BREED SECTION ─── */
-    #rasa {
-      padding: 8rem 3rem;
-      max-width: 1300px; margin: 0 auto;
-    }
-    .breed-layout {
-      display: grid;
-      grid-template-columns: 1fr 420px;
-      gap: 6rem;
-      align-items: start;
-    }
-    .breed-text {
-      font-size: 1.05rem; font-weight: 300;
-      color: #444; line-height: 1.9;
-    }
-    .breed-text p { margin-bottom: 1.4rem; }
-    .breed-text strong { font-weight: 600; color: var(--brown-700); }
-
-    .breed-chips {
-      display: flex; flex-wrap: wrap; gap: 0.6rem;
-      margin: 2.5rem 0;
-    }
-    .chip {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      background: var(--brown-50);
-      border: 1px solid var(--brown-100);
-      color: var(--brown-700);
-      font-size: 0.8rem; font-weight: 600;
-      padding: 0.5rem 1rem; border-radius: 50px;
-    }
-
-    .breed-photo {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      margin-bottom: 1.5rem;
-    }
-    .breed-photo img {
-      width: 100%; height: 500px;
-      object-fit: cover; display: block;
-    }
-    .breed-card {
-      background: var(--brown-800);
-      border-radius: var(--radius-md);
-      padding: 2rem;
-      color: rgba(255,255,255,0.6);
-      font-size: 0.85rem; font-weight: 300; line-height: 1.7;
-    }
-    .breed-card strong { color: var(--brown-200); font-weight: 500; }
-
-    /* ─── DIVIDER ─── */
-    .full-divider {
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--gray-200) 20%, var(--gray-200) 80%, transparent);
-      margin: 0 3rem;
-    }
-
-    /* ─── ADVENTURES ─── */
-    #przygody { padding: 8rem 3rem; max-width: 1300px; margin: 0 auto; }
-
-    .story-card {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 520px;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      margin-bottom: 2rem;
-      background: var(--brown-50);
-    }
-    .story-card.dark { background: var(--brown-900); }
-    .story-card.flip { direction: rtl; }
-    .story-card.flip > * { direction: ltr; }
-
-    .story-img {
-      position: relative; overflow: hidden;
-    }
-    .story-img img {
-      width: 100%; height: 100%;
-      object-fit: cover; display: block;
-      transition: transform 0.6s ease;
-    }
-    .story-card:hover .story-img img { transform: scale(1.04); }
-    .story-badge {
-      position: absolute; top: 1.5rem; left: 1.5rem;
-      background: rgba(0,0,0,0.55);
-      backdrop-filter: blur(8px);
-      color: rgba(255,255,255,0.9);
-      font-size: 0.7rem; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 0.4rem 0.9rem; border-radius: 50px;
-    }
-
-    .story-content {
-      padding: 3.5rem;
-      display: flex; flex-direction: column; justify-content: center;
-    }
-    .story-emoji { font-size: 2rem; margin-bottom: 1.2rem; display: block; }
-    .story-cat {
-      font-size: 0.7rem; font-weight: 700;
-      letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 0.6rem;
-    }
-    .story-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
-      line-height: 1.15;
-      margin-bottom: 1.2rem;
-      color: var(--brown-800);
-    }
-    .story-card.dark .story-title { color: var(--brown-100); }
-    .story-title em { font-style: italic; color: var(--accent); }
-    .story-text {
-      font-size: 0.95rem; font-weight: 300;
-      color: #555; line-height: 1.85;
-    }
-    .story-card.dark .story-text { color: rgba(255,255,255,0.5); }
-    .story-text p { margin-bottom: 0.8rem; }
-    .story-quote {
-      margin-top: 1.5rem;
-      padding: 1rem 1.2rem;
-      border-left: 2px solid var(--accent);
-      background: rgba(196,113,61,0.07);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      font-size: 0.9rem; font-style: italic;
-      color: var(--brown-600);
-    }
-    .story-card.dark .story-quote {
-      background: rgba(196,113,61,0.12);
-      color: var(--brown-200);
-    }
-
-    /* ─── REKLAMA SECTION ─── */
-    #reklama {
-      padding: 8rem 3rem;
-      background: linear-gradient(135deg, var(--brown-50) 0%, #fff8f2 50%, var(--brown-50) 100%);
-    }
-    #reklama .inner { max-width: 1300px; margin: 0 auto; }
-
-    .ad-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: start;
-      margin-top: 2rem;
-    }
-
-    .ad-card-main {
-      background: var(--brown-900);
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-      position: relative;
-    }
-    .ad-card-main img {
-      width: 100%; height: 420px;
-      object-fit: cover; display: block;
-      object-position: center top;
-    }
-    .ad-card-badge {
-      position: absolute; top: 1.5rem; right: 1.5rem;
-      background: var(--accent);
-      color: var(--white);
-      font-size: 0.7rem; font-weight: 800;
-      letter-spacing: 0.15em; text-transform: uppercase;
-      padding: 0.5rem 1.1rem; border-radius: 50px;
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
-    .ad-card-caption {
-      padding: 2rem 2.5rem;
-      background: var(--brown-800);
-    }
-    .ad-card-caption .ad-tagline {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.6rem;
-      color: var(--brown-100);
-      line-height: 1.2;
-      margin-bottom: 0.8rem;
-    }
-    .ad-card-caption .ad-tagline em { font-style: italic; color: var(--brown-300); }
-    .ad-card-caption p {
-      font-size: 0.85rem; font-weight: 300;
-      color: rgba(255,255,255,0.45); line-height: 1.7;
-    }
-
-    .ad-right { display: flex; flex-direction: column; gap: 1.5rem; }
-
-    .ad-pitch {
-      background: var(--white);
-      border: 1px solid var(--brown-100);
-      border-radius: var(--radius-lg);
-      padding: 2rem 2.2rem;
-      box-shadow: 0 4px 24px rgba(74,40,24,0.06);
-    }
-    .ad-pitch-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.3rem;
-      color: var(--brown-800);
-      margin-bottom: 1rem;
-    }
-    .ad-pitch-title em { font-style: italic; color: var(--accent); }
-    .ad-pitch p {
-      font-size: 0.9rem; font-weight: 300;
-      color: #555; line-height: 1.8;
-    }
-
-    .ad-skills {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.8rem;
-    }
-    .ad-skill-item {
-      background: var(--white);
-      border: 1px solid var(--brown-100);
-      border-radius: var(--radius-md);
-      padding: 1.2rem 1.4rem;
-      box-shadow: 0 2px 12px rgba(74,40,24,0.04);
-    }
-    .ad-skill-icon { font-size: 1.6rem; margin-bottom: 0.4rem; display: block; }
-    .ad-skill-name {
-      font-size: 0.78rem; font-weight: 700;
-      color: var(--brown-700);
-      letter-spacing: 0.05em;
-      margin-bottom: 0.2rem;
-    }
-    .ad-skill-desc {
-      font-size: 0.75rem; font-weight: 300;
-      color: var(--gray-500); line-height: 1.5;
-    }
-
-    .ad-quote-box {
-      background: var(--accent);
-      border-radius: var(--radius-lg);
-      padding: 2rem 2.2rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .ad-quote-box::before {
-      content: '❝';
-      position: absolute; top: -0.5rem; left: 1.2rem;
-      font-size: 5rem; color: rgba(255,255,255,0.1);
-      font-family: Georgia, serif; line-height: 1;
-    }
-    .ad-quote-box blockquote {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.15rem; font-style: italic;
-      color: var(--white);
-      line-height: 1.5;
-      position: relative; z-index: 1;
-    }
-    .ad-quote-attribution {
-      margin-top: 0.8rem;
-      font-size: 0.75rem; font-weight: 600;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: rgba(255,255,255,0.65);
-    }
-
-    .ad-fee-note {
-      background: var(--brown-50);
-      border: 1px dashed var(--brown-200);
-      border-radius: var(--radius-md);
-      padding: 1.2rem 1.6rem;
-      font-size: 0.82rem; font-weight: 400;
-      color: var(--brown-600); line-height: 1.7;
-      text-align: center;
-    }
-    .ad-fee-note strong { color: var(--brown-800); }
-
-    /* ─── GALLERY ─── */
-    #galeria {
-      background: var(--black);
-      padding: 8rem 3rem;
-    }
-    #galeria .section-number { color: var(--brown-300); }
-    #galeria .section-heading { color: var(--white); }
-    #galeria .section-sub { color: rgba(255,255,255,0.4); }
-
-    .gallery-masonry {
-      columns: 3;
-      column-gap: 1rem;
-      margin-top: 4rem;
-    }
-    .gallery-masonry .g-item {
-      break-inside: avoid;
-      margin-bottom: 1rem;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      position: relative;
-      cursor: pointer;
-    }
-    .gallery-masonry .g-item img {
-      width: 100%; display: block;
-      transition: transform 0.5s ease;
-    }
-    .gallery-masonry .g-item:hover img { transform: scale(1.05); }
-    .g-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
-      opacity: 0; transition: opacity 0.3s;
-      display: flex; align-items: flex-end;
-      padding: 1.2rem 1.4rem;
-    }
-    .g-item:hover .g-overlay { opacity: 1; }
-    .g-overlay span {
-      font-size: 0.85rem; font-weight: 500;
-      color: rgba(255,255,255,0.9);
-      font-family: 'DM Serif Display', serif;
-      font-style: italic;
-    }
-
-    /* ─── LIGHTBOX ─── */
-    #lightbox {
-      display: none; position: fixed; inset: 0; z-index: 9999;
-      background: rgba(0,0,0,0.95);
-      align-items: center; justify-content: center;
-      cursor: zoom-out;
-    }
-    #lightbox.open { display: flex; }
-    #lightbox img {
-      max-width: 88vw; max-height: 88vh;
-      object-fit: contain; border-radius: var(--radius-md);
-    }
-    #lb-close {
-      position: fixed; top: 1.5rem; right: 2rem;
-      background: none; border: none; cursor: pointer;
-      color: rgba(255,255,255,0.6); font-size: 2rem;
-      line-height: 1; transition: color 0.2s;
-    }
-    #lb-close:hover { color: var(--white); }
-
-    /* ─── FOOTER ─── */
-    footer {
-      background: var(--brown-900);
-      padding: 5rem 3rem 3rem;
-      text-align: center;
-    }
-    .footer-logo {
-      font-family: 'DM Serif Display', serif;
-      font-size: 3rem; color: var(--brown-200);
-      margin-bottom: 1rem;
-    }
-    .footer-tagline {
-      font-size: 1rem; font-weight: 300;
-      color: rgba(255,255,255,0.35);
-      margin-bottom: 3rem; line-height: 1.7;
-    }
-    .footer-line {
-      height: 1px;
-      background: rgba(255,255,255,0.07);
-      margin-bottom: 2rem;
-    }
-    .footer-copy {
-      font-size: 0.78rem; font-weight: 500;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: rgba(255,255,255,0.2);
-    }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 1024px) {
-      #hero { grid-template-columns: 1fr; }
-      .hero-right { display: none; }
-      .hero-left {
-        min-height: 100vh;
-        background-image: url('20240404_070140.jpg');
-        background-size: cover; background-position: center;
-      }
-      .hero-left::after {
-        background: rgba(10,8,6,0.75);
-        position: absolute; inset: 0; z-index: 0; content: '';
-      }
-      .hero-left > * { position: relative; z-index: 1; }
-      .breed-layout { grid-template-columns: 1fr; }
-      .breed-photo img { height: 350px; }
-      .story-card { grid-template-columns: 1fr; }
-      .story-card.flip { direction: ltr; }
-      .story-img { height: 300px; }
-      .gallery-masonry { columns: 2; }
-      .stats-bar { grid-template-columns: repeat(2, 1fr); }
-      .ad-layout { grid-template-columns: 1fr; }
-      .ad-skills { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 768px) {
-      .nav-toggle { display: flex; }
-      .nav-links {
-        position: fixed;
-        top: 0; left: 0; right: 0; bottom: 0;
-        background: var(--brown-900);
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 2rem;
-        transform: translateX(100%);
-        transition: transform 0.35s ease;
-        z-index: 1000;
-        padding: 2rem;
-      }
-      nav.menu-open .nav-links { transform: translateX(0); }
-      /* Fix: backdrop-filter na nav.scrolled tworzy stacking context,
-         który ogranicza position:fixed do wysokości paska nawigacji.
-         Wyłączamy go przy otwartym menu, żeby overlay pokrył cały ekran. */
-      nav.menu-open {
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-      }
-      .nav-links li { list-style: none; }
-      .nav-links a {
-        font-size: 1.1rem;
-        color: rgba(255,255,255,0.8);
-        letter-spacing: 0.15em;
-        min-height: 44px;
-        display: flex; align-items: center;
-      }
-      .nav-links a:hover { color: var(--white); }
-      .lang-switch {
-        background: rgba(255,255,255,0.1) !important;
-        border-color: rgba(255,255,255,0.25) !important;
-        color: rgba(255,255,255,0.8) !important;
-        font-size: 0.9rem;
-        padding: 0.6rem 1.6rem;
-        min-height: 44px;
-      }
-    }
-    @media (max-width: 640px) {
-      nav { padding: 1rem 1.5rem; }
-      nav.scrolled { padding: 0.8rem 1.5rem; }
-      .hero-left { padding: 5rem 2rem 4rem; }
-      #rasa, #przygody { padding: 5rem 1.5rem; }
-      #galeria { padding: 5rem 1.5rem; }
-      #reklama { padding: 5rem 1.5rem; }
-      .story-content { padding: 2rem 1.5rem; }
-      .gallery-masonry { columns: 1; }
-      .section-header { flex-direction: column; gap: 0.5rem; }
-      .ad-skills { grid-template-columns: 1fr 1fr; }
-      .hero-cta { min-height: 44px; padding: 0.9rem 1.8rem; }
-      .chip { min-height: 36px; }
-      #lb-close { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
-    }
-    @media (max-width: 480px) {
-      .stat-item { padding: 1.2rem 1rem; }
-      .stat-value { font-size: 1.5rem; }
-      .stat-label { font-size: 0.65rem; }
-      .story-img { height: 220px; }
-      .story-content { padding: 1.5rem 1.2rem; }
-      .story-title { font-size: 1.4rem; }
-      footer { padding: 3rem 1.5rem 2rem; }
-      .footer-logo { font-size: 2.2rem; }
-      .footer-tagline { font-size: 0.9rem; margin-bottom: 2rem; }
-    }
-    @media (max-width: 400px) {
-      .hero-name { font-size: clamp(3.5rem, 15vw, 5rem); }
-      .hero-desc { font-size: 0.9rem; }
-      .ad-skills { grid-template-columns: 1fr; }
-      .ad-pitch { padding: 1.5rem 1.2rem; }
-      .ad-quote-box { padding: 1.5rem 1.4rem; }
-      .ad-fee-note { padding: 1rem 1.2rem; font-size: 0.78rem; }
-    }
-
-    /* ─── REVEAL ANIMATION ─── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  </style>
+  <meta name="description" content="Brownie, Lagotto Romagnolo: historie, zdjęcia i wszystko o włoskiej rasie psów do szukania trufli." />
+  <meta name="theme-color" content="#1A0D08" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Brownie – Lagotto Romagnolo" />
+  <meta property="og:description" content="Brownie, Lagotto Romagnolo: historie, zdjęcia i wszystko o włoskiej rasie psów do szukania trufli." />
+  <link rel="alternate" hreflang="pl" href="index_pl.html" />
+  <link rel="alternate" hreflang="de" href="index.html" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
 </head>
 <body>
+
+<a class="skip-link" href="#main">Przejdź do treści</a>
 
 <!-- ═══ NAV ═══ -->
 <nav id="navbar">
@@ -745,12 +33,15 @@
     <li><a href="#galeria">Galeria</a></li>
     <li><a class="lang-switch" href="index.html">🇩🇪 DE</a></li>
   </ul>
-  <button class="nav-toggle" id="navToggle" aria-label="Otwórz menu" aria-expanded="false">
+  <button class="nav-toggle" id="navToggle" aria-label="Otwórz menu" aria-expanded="false" aria-controls="navLinks"
+          data-label-open="Otwórz menu" data-label-close="Zamknij menu">
     <span></span>
     <span></span>
     <span></span>
   </button>
 </nav>
+
+<main id="main">
 
 <!-- ═══ HERO ═══ -->
 <section id="hero">
@@ -769,7 +60,9 @@
     </a>
   </div>
   <div class="hero-right">
-    <img src="20240404_070140.jpg" alt="Brownie z kwiatami" />
+    <img src="img/20240404_070140-800.webp"
+           srcset="img/20240404_070140-800.webp 800w, img/20240404_070140-1600.webp 1600w"
+           sizes="50vw" width="800" height="600" fetchpriority="high" decoding="async" alt="Brownie z kwiatami" />
   </div>
   <div class="hero-scroll-hint">Przewiń</div>
 </section>
@@ -795,7 +88,7 @@
 </div>
 
 <!-- ═══ RASA ═══ -->
-<section id="rasa">
+<section id="rasa" class="sec-breed">
   <div class="section-header reveal">
     <span class="section-number">01 — Rasa</span>
     <div>
@@ -831,7 +124,9 @@
 
     <div class="reveal">
       <div class="breed-photo">
-        <img src="20240427_143301.jpg" alt="Brownie na kanapie" />
+        <img src="img/20240427_143301-800.webp"
+           srcset="img/20240427_143301-800.webp 800w, img/20240427_143301-1600.webp 1600w"
+           sizes="(max-width: 1024px) 100vw, 420px" width="800" height="600" loading="lazy" decoding="async" alt="Brownie na kanapie" />
       </div>
       <div class="breed-card">
         <strong>Czy wiedziałeś?</strong><br/>
@@ -844,7 +139,7 @@
 <div class="full-divider"></div>
 
 <!-- ═══ PRZYGODY ═══ -->
-<section id="przygody">
+<section id="przygody" class="sec-stories">
   <div class="section-header reveal">
     <span class="section-number">02 — Przygody</span>
     <div>
@@ -856,7 +151,9 @@
   <!-- 1 -->
   <div class="story-card reveal">
     <div class="story-img">
-      <img src="20230805_181315.jpg" alt="Brownie na schodach" />
+      <img src="img/20230805_181315-800.webp"
+           srcset="img/20230805_181315-800.webp 800w, img/20230805_181315-1600.webp 1600w"
+           sizes="(max-width: 1024px) 100vw, 650px" width="800" height="1067" loading="lazy" decoding="async" alt="Brownie na schodach" />
       <div class="story-badge">Sie 2023</div>
     </div>
     <div class="story-content">
@@ -875,7 +172,9 @@
   <!-- 2 -->
   <div class="story-card dark flip reveal">
     <div class="story-img">
-      <img src="20230805_192157.jpg" alt="Brownie nad morzem" />
+      <img src="img/20230805_192157-800.webp"
+           srcset="img/20230805_192157-800.webp 800w, img/20230805_192157-1600.webp 1600w"
+           sizes="(max-width: 1024px) 100vw, 650px" width="800" height="1067" loading="lazy" decoding="async" alt="Brownie nad morzem" />
       <div class="story-badge">Sie 2023</div>
     </div>
     <div class="story-content">
@@ -894,7 +193,9 @@
   <!-- 3 -->
   <div class="story-card reveal">
     <div class="story-img">
-      <img src="20230805_193449.jpg" alt="Brownie kopie" />
+      <img src="img/20230805_193449-800.webp"
+           srcset="img/20230805_193449-800.webp 800w, img/20230805_193449-1600.webp 1600w"
+           sizes="(max-width: 1024px) 100vw, 650px" width="800" height="600" loading="lazy" decoding="async" alt="Brownie kopie" />
       <div class="story-badge">Sie 2023</div>
     </div>
     <div class="story-content">
@@ -913,7 +214,9 @@
   <!-- 4 -->
   <div class="story-card dark flip reveal">
     <div class="story-img">
-      <img src="20240127_114331.jpg" alt="Brownie się uśmiecha" />
+      <img src="img/20240127_114331-800.webp"
+           srcset="img/20240127_114331-800.webp 800w, img/20240127_114331-1600.webp 1600w"
+           sizes="(max-width: 1024px) 100vw, 650px" width="800" height="1067" loading="lazy" decoding="async" alt="Brownie się uśmiecha" />
       <div class="story-badge">Sty 2024</div>
     </div>
     <div class="story-content">
@@ -932,7 +235,9 @@
   <!-- 5 -->
   <div class="story-card reveal">
     <div class="story-img">
-      <img src="20240404_070140.jpg" alt="Brownie z kwiatami" />
+      <img src="img/20240404_070140-800.webp"
+           srcset="img/20240404_070140-800.webp 800w, img/20240404_070140-1600.webp 1600w"
+           sizes="(max-width: 1024px) 100vw, 650px" width="800" height="600" loading="lazy" decoding="async" alt="Brownie z kwiatami" />
       <div class="story-badge">Kwi 2024</div>
     </div>
     <div class="story-content">
@@ -951,7 +256,9 @@
   <!-- 6 -->
   <div class="story-card dark flip reveal">
     <div class="story-img">
-      <img src="20240427_143301.jpg" alt="Brownie na kanapie" />
+      <img src="img/20240427_143301-800.webp"
+           srcset="img/20240427_143301-800.webp 800w, img/20240427_143301-1600.webp 1600w"
+           sizes="(max-width: 1024px) 100vw, 650px" width="800" height="600" loading="lazy" decoding="async" alt="Brownie na kanapie" />
       <div class="story-badge">Kwi 2024</div>
     </div>
     <div class="story-content">
@@ -970,7 +277,9 @@
   <!-- 7 -->
   <div class="story-card reveal">
     <div class="story-img">
-      <img src="20240507_182545.jpg" alt="Brownie urodziny" />
+      <img src="img/20240507_182545-800.webp"
+           srcset="img/20240507_182545-800.webp 800w, img/20240507_182545-1600.webp 1600w"
+           sizes="(max-width: 1024px) 100vw, 650px" width="800" height="600" loading="lazy" decoding="async" alt="Brownie urodziny" />
       <div class="story-badge">Maj 2024</div>
     </div>
     <div class="story-content">
@@ -991,7 +300,7 @@
 <div class="full-divider"></div>
 
 <!-- ═══ REKLAMA ═══ -->
-<section id="reklama">
+<section id="reklama" class="sec-ad">
   <div class="inner">
     <div class="section-header reveal">
       <span class="section-number">03 — Kariera</span>
@@ -1005,7 +314,9 @@
 
       <!-- Lewa: zdjęcie z castingu -->
       <div class="ad-card-main">
-        <img src="20240127_114331.jpg" alt="Brownie — zdjęcie portretowe do castingu" />
+        <img src="img/20240127_114331-800.webp"
+           srcset="img/20240127_114331-800.webp 800w, img/20240127_114331-1600.webp 1600w"
+           sizes="(max-width: 1024px) 100vw, 620px" width="800" height="1067" loading="lazy" decoding="async" alt="Brownie — zdjęcie portretowe do castingu" />
         <div class="ad-card-badge">⭐ Dostępny</div>
         <div class="ad-card-caption">
           <div class="ad-tagline">Brownie<em>.</em><br/>Twarz, której Ci brakowało.</div>
@@ -1021,7 +332,7 @@
           <p>
             Brownie od dawna wie, że ma to coś szczególnego. To magnetyczne spojrzenie, ten kędzierzawy urok, ten naturalny talent do zatrzymywania wzroku każdego przechodnia — to nie przypadek. To przeznaczenie.
           </p>
-          <p style="margin-top: 0.8rem;">
+          <p>
             Jako certyfikowany Lagotto Romagnolo posiada wrodzoną zdolność do znajdowania skarbów ukrytych w ziemi. Znajdowanie właściwego produktu dla właściwego klienta? Dla Browniego to bułka z masłem.
           </p>
         </div>
@@ -1079,53 +390,72 @@
 <div class="full-divider"></div>
 
 <!-- ═══ GALERIA ═══ -->
-<section id="galeria">
-  <div style="max-width:1300px; margin:0 auto;">
+<section id="galeria" class="sec-gallery">
+  <div class="inner">
     <div class="section-header reveal">
       <span class="section-number">04 — Galeria</span>
       <div>
-        <h2 class="section-heading" style="color:var(--white)">Wszystkie <em>Zdjęcia</em></h2>
+        <h2 class="section-heading">Wszystkie <em>Zdjęcia</em></h2>
         <p class="section-sub">Kliknij, aby powiększyć.</p>
       </div>
     </div>
 
     <div class="gallery-masonry reveal">
-      <div class="g-item" onclick="lb('20230805_181315.jpg','Dozorca Budynku')">
-        <img src="20230805_181315.jpg" alt="Schody" />
+      <button type="button" class="g-item" data-full="img/20230805_181315-1600.webp" data-title="Dozorca Budynku">
+        <img src="img/20230805_181315-800.webp"
+           srcset="img/20230805_181315-800.webp 800w, img/20230805_181315-1600.webp 1600w"
+           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px" width="800" height="1067" loading="lazy" decoding="async" alt="Schody" />
         <div class="g-overlay"><span>Dozorca Budynku</span></div>
-      </div>
-      <div class="g-item" onclick="lb('20240507_182545.jpg','Wszystkiego Najlepszego, Brownie!')">
-        <img src="20240507_182545.jpg" alt="Urodziny" />
+      </button>
+      <button type="button" class="g-item" data-full="img/20240507_182545-1600.webp" data-title="Wszystkiego Najlepszego, Brownie!">
+        <img src="img/20240507_182545-800.webp"
+           srcset="img/20240507_182545-800.webp 800w, img/20240507_182545-1600.webp 1600w"
+           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px" width="800" height="600" loading="lazy" decoding="async" alt="Urodziny" />
         <div class="g-overlay"><span>Wszystkiego Najlepszego! 🎂</span></div>
-      </div>
-      <div class="g-item" onclick="lb('20230805_192157.jpg','Wielkie Morze')">
-        <img src="20230805_192157.jpg" alt="Morze" />
+      </button>
+      <button type="button" class="g-item" data-full="img/20230805_192157-1600.webp" data-title="Wielkie Morze">
+        <img src="img/20230805_192157-800.webp"
+           srcset="img/20230805_192157-800.webp 800w, img/20230805_192157-1600.webp 1600w"
+           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px" width="800" height="1067" loading="lazy" decoding="async" alt="Morze" />
         <div class="g-overlay"><span>Wielkie Morze</span></div>
-      </div>
-      <div class="g-item" onclick="lb('20240404_070140.jpg','Zbieracz Kwiatów')">
-        <img src="20240404_070140.jpg" alt="Kwiaty" />
+      </button>
+      <button type="button" class="g-item" data-full="img/20240404_070140-1600.webp" data-title="Zbieracz Kwiatów">
+        <img src="img/20240404_070140-800.webp"
+           srcset="img/20240404_070140-800.webp 800w, img/20240404_070140-1600.webp 1600w"
+           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px" width="800" height="600" loading="lazy" decoding="async" alt="Kwiaty" />
         <div class="g-overlay"><span>Zbieracz Kwiatów 🌸</span></div>
-      </div>
-      <div class="g-item" onclick="lb('20230805_193449.jpg','Detektyw Piaskowy')">
-        <img src="20230805_193449.jpg" alt="Plaża" />
+      </button>
+      <button type="button" class="g-item" data-full="img/20230805_193449-1600.webp" data-title="Detektyw Piaskowy">
+        <img src="img/20230805_193449-800.webp"
+           srcset="img/20230805_193449-800.webp 800w, img/20230805_193449-1600.webp 1600w"
+           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px" width="800" height="600" loading="lazy" decoding="async" alt="Plaża" />
         <div class="g-overlay"><span>Detektyw Piaskowy ⛏️</span></div>
-      </div>
-      <div class="g-item" onclick="lb('20240427_143301.jpg','Król Wygody')">
-        <img src="20240427_143301.jpg" alt="Kanapa" />
+      </button>
+      <button type="button" class="g-item" data-full="img/20240427_143301-1600.webp" data-title="Król Wygody">
+        <img src="img/20240427_143301-800.webp"
+           srcset="img/20240427_143301-800.webp 800w, img/20240427_143301-1600.webp 1600w"
+           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px" width="800" height="600" loading="lazy" decoding="async" alt="Kanapa" />
         <div class="g-overlay"><span>Król Wygody</span></div>
-      </div>
-      <div class="g-item" onclick="lb('20240127_114331.jpg','Uśmiech')">
-        <img src="20240127_114331.jpg" alt="Uśmiech" />
+      </button>
+      <button type="button" class="g-item" data-full="img/20240127_114331-1600.webp" data-title="Uśmiech">
+        <img src="img/20240127_114331-800.webp"
+           srcset="img/20240127_114331-800.webp 800w, img/20240127_114331-1600.webp 1600w"
+           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px" width="800" height="1067" loading="lazy" decoding="async" alt="Uśmiech" />
         <div class="g-overlay"><span>Uśmiech 😊</span></div>
-      </div>
+      </button>
     </div>
   </div>
 </section>
 
+</main>
+
 <!-- ═══ LIGHTBOX ═══ -->
-<div id="lightbox" onclick="closeLb()">
-  <button id="lb-close" onclick="closeLb()">✕</button>
-  <img id="lb-img" src="" alt="" />
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd zdjęcia" hidden>
+  <button type="button" id="lb-close" aria-label="Zamknij">✕</button>
+  <button type="button" class="lb-nav" id="lb-prev" aria-label="Poprzednie zdjęcie">←</button>
+  <img id="lb-img" alt="" />
+  <button type="button" class="lb-nav" id="lb-next" aria-label="Następne zdjęcie">→</button>
+  <p id="lb-caption" aria-live="polite"></p>
 </div>
 
 <!-- ═══ FOOTER ═══ -->
@@ -1139,55 +469,5 @@
   <p class="footer-copy">Lagotto Romagnolo &bull; Brownie &bull; 🍫 Kędzierzawa Przygoda</p>
 </footer>
 
-<script>
-  // Nav scroll effect
-  const nav = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 60);
-  });
-
-  // Hamburger menu
-  const navToggle = document.getElementById('navToggle');
-  const navLinks = document.getElementById('navLinks');
-  navToggle.addEventListener('click', () => {
-    const isOpen = nav.classList.toggle('menu-open');
-    navToggle.setAttribute('aria-expanded', isOpen);
-    navToggle.setAttribute('aria-label', isOpen ? 'Zamknij menu' : 'Otwórz menu');
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-  });
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('menu-open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.setAttribute('aria-label', 'Otwórz menu');
-      document.body.style.overflow = '';
-    });
-  });
-
-  // Lightbox
-  function lb(src, title) {
-    document.getElementById('lb-img').src = src;
-    document.getElementById('lb-img').alt = title;
-    document.getElementById('lightbox').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLb() {
-    document.getElementById('lightbox').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
-
-  // Scroll reveal
-  const revealEls = document.querySelectorAll('.reveal');
-  const revealObs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), 80);
-        revealObs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  revealEls.forEach(el => revealObs.observe(el));
-</script>
 </body>
 </html>
