@@ -4,9 +4,20 @@
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
 
-  // ─── Nav-Hintergrund beim Scrollen ───
-  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 60);
-  window.addEventListener('scroll', onScroll, { passive: true });
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ─── Nav-Pill & Fortschrittsbalken beim Scrollen ───
+  const progress = document.getElementById('progress');
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
   onScroll();
 
   // ─── Hamburger-Menü ───
@@ -23,7 +34,8 @@
   const lightbox = document.getElementById('lightbox');
   const lbImg = document.getElementById('lb-img');
   const lbCaption = document.getElementById('lb-caption');
-  const items = Array.from(document.querySelectorAll('.g-item'));
+  const allItems = Array.from(document.querySelectorAll('.g-item'));
+  let items = allItems;
   let current = -1;
   let lastFocus = null;
 
@@ -51,7 +63,23 @@
     if (lastFocus) lastFocus.focus();
   };
 
-  items.forEach((item, i) => item.addEventListener('click', () => openLb(i)));
+  allItems.forEach((item) => item.addEventListener('click', () => {
+    items = allItems.filter((el) => !el.hidden);
+    openLb(items.indexOf(item));
+  }));
+
+  // ─── Galerie-Filter ───
+  const chips = document.querySelectorAll('.filter-chip');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    const f = chip.dataset.filter;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    allItems.forEach((el) => {
+      const visible = f === 'alle' || el.dataset.cat === f;
+      el.hidden = !visible;
+      el.classList.remove('pop');
+      if (visible && !reduceMotion) { void el.offsetWidth; el.classList.add('pop'); }
+    });
+  }));
   document.getElementById('lb-close').addEventListener('click', closeLb);
   document.getElementById('lb-prev').addEventListener('click', (e) => { e.stopPropagation(); show(current - 1); });
   document.getElementById('lb-next').addEventListener('click', (e) => { e.stopPropagation(); show(current + 1); });
@@ -83,6 +111,23 @@
     }
   });
 
+  // ─── Zähler in der Stats-Leiste ───
+  const counters = document.querySelectorAll('[data-count]');
+  const runCounter = (el) => {
+    const target = Number(el.dataset.count);
+    const pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+    if (reduceMotion) return;
+    const start = performance.now(), dur = 1400;
+    const step = (now) => {
+      const t = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = pre + Math.round(eased * target) + suf;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    el.textContent = pre + '0' + suf;
+    requestAnimationFrame(step);
+  };
+
   // ─── Scroll-Reveal ───
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -95,6 +140,12 @@
       });
     }, { threshold: 0.1 });
     revealEls.forEach((el) => obs.observe(el));
+    const cObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { runCounter(entry.target); cObs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => cObs.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('visible'));
   }

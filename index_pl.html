@@ -22,6 +22,7 @@
 <body>
 
 <a class="skip-link" href="#main">Przejdź do treści</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <!-- ═══ NAV ═══ -->
 <nav id="navbar">
@@ -62,9 +63,9 @@
   <div class="hero-right">
     <img src="img/20240404_070140-800.webp"
            srcset="img/20240404_070140-800.webp 800w, img/20240404_070140-1600.webp 1600w"
-           sizes="50vw" width="800" height="600" fetchpriority="high" decoding="async" alt="Brownie z kwiatami" />
+           sizes="100vw" width="800" height="600" fetchpriority="high" decoding="async" alt="Brownie z kwiatami" />
   </div>
-  <div class="hero-scroll-hint">Przewiń</div>
+  <a class="hero-scroll-hint" href="#rasa"><span class="scroll-line" aria-hidden="true"></span>Przewiń</a>
 </section>
 
 <!-- ═══ STATS BAR ═══ -->
@@ -74,11 +75,11 @@
     <div class="stat-label">Emilia-Romagna</div>
   </div>
   <div class="stat-item">
-    <div class="stat-value">15+</div>
+    <div class="stat-value" data-count="15" data-suffix="+">15+</div>
     <div class="stat-label">Lat Życia</div>
   </div>
   <div class="stat-item">
-    <div class="stat-value">#1</div>
+    <div class="stat-value" data-count="1" data-prefix="#">#1</div>
     <div class="stat-label">Pies Truflowy Świata</div>
   </div>
   <div class="stat-item">
@@ -147,6 +148,8 @@
       <p class="section-sub">Każde zdjęcie opowiada rozdział. Oto te najniezapomnialsze.</p>
     </div>
   </div>
+
+  <div class="timeline">
 
   <!-- 1 -->
   <div class="story-card reveal">
@@ -295,6 +298,8 @@
     </div>
   </div>
 
+  </div>
+
 </section>
 
 <div class="full-divider"></div>
@@ -400,44 +405,52 @@
       </div>
     </div>
 
+    <div class="gallery-filters reveal" role="group" aria-label="Filtruj zdjęcia">
+      <button type="button" class="filter-chip" data-filter="alle" aria-pressed="true">Wszystkie</button>
+      <button type="button" class="filter-chip" data-filter="strand" aria-pressed="false">Plaża</button>
+      <button type="button" class="filter-chip" data-filter="zuhause" aria-pressed="false">Dom</button>
+      <button type="button" class="filter-chip" data-filter="unterwegs" aria-pressed="false">W drodze</button>
+      <button type="button" class="filter-chip" data-filter="feiern" aria-pressed="false">Święta</button>
+    </div>
+
     <div class="gallery-masonry reveal">
-      <button type="button" class="g-item" data-full="img/20230805_181315-1600.webp" data-title="Dozorca Budynku">
+      <button type="button" class="g-item" data-cat="unterwegs" data-full="img/20230805_181315-1600.webp" data-title="Dozorca Budynku">
         <img src="img/20230805_181315-800.webp"
            srcset="img/20230805_181315-800.webp 800w, img/20230805_181315-1600.webp 1600w"
            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px" width="800" height="1067" loading="lazy" decoding="async" alt="Schody" />
         <div class="g-overlay"><span>Dozorca Budynku</span></div>
       </button>
-      <button type="button" class="g-item" data-full="img/20240507_182545-1600.webp" data-title="Wszystkiego Najlepszego, Brownie!">
+      <button type="button" class="g-item" data-cat="feiern" data-full="img/20240507_182545-1600.webp" data-title="Wszystkiego Najlepszego, Brownie!">
         <img src="img/20240507_182545-800.webp"
            srcset="img/20240507_182545-800.webp 800w, img/20240507_182545-1600.webp 1600w"
            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px" width="800" height="600" loading="lazy" decoding="async" alt="Urodziny" />
         <div class="g-overlay"><span>Wszystkiego Najlepszego! 🎂</span></div>
       </button>
-      <button type="button" class="g-item" data-full="img/20230805_192157-1600.webp" data-title="Wielkie Morze">
+      <button type="button" class="g-item" data-cat="strand" data-full="img/20230805_192157-1600.webp" data-title="Wielkie Morze">
         <img src="img/20230805_192157-800.webp"
            srcset="img/20230805_192157-800.webp 800w, img/20230805_192157-1600.webp 1600w"
            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px" width="800" height="1067" loading="lazy" decoding="async" alt="Morze" />
         <div class="g-overlay"><span>Wielkie Morze</span></div>
       </button>
-      <button type="button" class="g-item" data-full="img/20240404_070140-1600.webp" data-title="Zbieracz Kwiatów">
+      <button type="button" class="g-item" data-cat="unterwegs" data-full="img/20240404_070140-1600.webp" data-title="Zbieracz Kwiatów">
         <img src="img/20240404_070140-800.webp"
            srcset="img/20240404_070140-800.webp 800w, img/20240404_070140-1600.webp 1600w"
            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px" width="800" height="600" loading="lazy" decoding="async" alt="Kwiaty" />
         <div class="g-overlay"><span>Zbieracz Kwiatów 🌸</span></div>
       </button>
-      <button type="button" class="g-item" data-full="img/20230805_193449-1600.webp" data-title="Detektyw Piaskowy">
+      <button type="button" class="g-item" data-cat="strand" data-full="img/20230805_193449-1600.webp" data-title="Detektyw Piaskowy">
         <img src="img/20230805_193449-800.webp"
            srcset="img/20230805_193449-800.webp 800w, img/20230805_193449-1600.webp 1600w"
            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px" width="800" height="600" loading="lazy" decoding="async" alt="Plaża" />
         <div class="g-overlay"><span>Detektyw Piaskowy ⛏️</span></div>
       </button>
-      <button type="button" class="g-item" data-full="img/20240427_143301-1600.webp" data-title="Król Wygody">
+      <button type="button" class="g-item" data-cat="zuhause" data-full="img/20240427_143301-1600.webp" data-title="Król Wygody">
         <img src="img/20240427_143301-800.webp"
            srcset="img/20240427_143301-800.webp 800w, img/20240427_143301-1600.webp 1600w"
            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px" width="800" height="600" loading="lazy" decoding="async" alt="Kanapa" />
         <div class="g-overlay"><span>Król Wygody</span></div>
       </button>
-      <button type="button" class="g-item" data-full="img/20240127_114331-1600.webp" data-title="Uśmiech">
+      <button type="button" class="g-item" data-cat="zuhause" data-full="img/20240127_114331-1600.webp" data-title="Uśmiech">
         <img src="img/20240127_114331-800.webp"
            srcset="img/20240127_114331-800.webp 800w, img/20240127_114331-1600.webp 1600w"
            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px" width="800" height="1067" loading="lazy" decoding="async" alt="Uśmiech" />
